@@ -3,512 +3,533 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alares - Atendimento</title>
+<title>Central de Atendimento | Plano de Saúde</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:#f8f8f8;
-    overflow-x:hidden;
+background:#f5f9fc;
+color:#333;
 }
 
-/* NAVBAR */
-
-.navbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:30px 70px;
-    background:#fff;
+header{
+background:linear-gradient(120deg,#0078d4,#00b4d8);
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:#fff;
+position:sticky;
+top:0;
+z-index:999;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
 }
 
 .logo{
-    display:flex;
-    align-items:center;
-    gap:15px;
+font-size:28px;
+font-weight:700;
 }
 
-.logo-icon{
-    width:42px;
-    height:42px;
-    border-radius:12px;
-    background:#b47cff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#fff;
-    font-weight:bold;
-    font-size:20px;
+nav a{
+text-decoration:none;
+color:#fff;
+margin-left:30px;
+font-weight:500;
+transition:.3s;
 }
 
-.logo-text h2{
-    font-size:30px;
-    color:#020617;
+nav a:hover{
+opacity:.8;
 }
-
-.logo-text p{
-    color:#6b7280;
-    font-size:14px;
-}
-
-.menu{
-    display:flex;
-    gap:40px;
-}
-
-.menu a{
-    text-decoration:none;
-    color:#4b5563;
-    font-weight:600;
-}
-
-.top-btn{
-    background:#b47cff;
-    color:#fff;
-    text-decoration:none;
-    padding:14px 26px;
-    border-radius:14px;
-    font-weight:bold;
-}
-
-/* HERO */
 
 .hero{
-    max-width:1150px;
-    margin:40px auto;
-    background:#f3e8ff;
-    border-radius:10px;
-    padding:120px 60px;
-    text-align:center;
+
+padding:80px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+background:linear-gradient(135deg,#0078d4,#0096c7);
+color:#fff;
+
 }
 
-.tag{
-    display:inline-block;
-    background:#fff;
-    color:#a855f7;
-    padding:10px 18px;
-    border-radius:20px;
-    font-size:13px;
-    font-weight:bold;
-    margin-bottom:35px;
+.hero-text{
+max-width:550px;
 }
 
 .hero h1{
-    font-size:72px;
-    line-height:1.1;
-    font-weight:900;
-    color:#020617;
-}
-
-.highlight{
-    color:#b47cff;
+font-size:50px;
+margin-bottom:20px;
 }
 
 .hero p{
-    margin-top:35px;
-    font-size:28px;
-    color:#6b7280;
-    line-height:1.6;
+font-size:18px;
+line-height:30px;
+margin-bottom:30px;
 }
 
-.hero-btn{
-    display:inline-block;
-    margin-top:50px;
-    background:#b47cff;
-    color:#fff;
-    padding:20px 40px;
-    border-radius:16px;
-    text-decoration:none;
-    font-size:20px;
-    font-weight:bold;
+.btn{
+display:inline-block;
+background:#25D366;
+color:#fff;
+padding:15px 35px;
+border-radius:40px;
+text-decoration:none;
+font-weight:bold;
+font-size:17px;
+transition:.3s;
 }
 
-/* SERVICES */
-
-.services{
-    padding:100px 70px;
-    background:#f9fafb;
-    text-align:center;
+.btn:hover{
+transform:translateY(-3px);
 }
 
-.services h2{
-    font-size:60px;
-    color:#020617;
-    margin-bottom:20px;
+.hero img{
+width:450px;
+max-width:100%;
 }
 
-.subtitle{
-    color:#6b7280;
-    font-size:24px;
-    margin-bottom:70px;
+.section{
+padding:70px 8%;
 }
 
-.service-grid{
-    display:flex;
-    justify-content:center;
-    gap:25px;
-    flex-wrap:wrap;
+.section-title{
+text-align:center;
+font-size:35px;
+margin-bottom:50px;
+color:#0078d4;
 }
 
-.service-card{
-    background:#fff;
-    border:1px solid #e5e7eb;
-    border-radius:22px;
-    padding:35px;
-    width:280px;
-    text-align:left;
-    transition:0.3s;
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+
 }
 
-.service-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+.card{
+
+background:#fff;
+padding:35px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.3s;
+
+}
+
+.card:hover{
+transform:translateY(-10px);
 }
 
 .icon{
-    width:55px;
-    height:55px;
-    border-radius:16px;
-    background:#f3e8ff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-    margin-bottom:25px;
+
+width:80px;
+height:80px;
+border-radius:50%;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:35px;
+background:#e8f6ff;
+margin-bottom:20px;
+
 }
 
-.service-card h3{
-    font-size:30px;
-    color:#020617;
-    margin-bottom:20px;
+.card h3{
+
+margin-bottom:15px;
+color:#0078d4;
+
 }
 
-.service-card p{
-    color:#6b7280;
-    line-height:1.7;
-    margin-bottom:30px;
-    font-size:18px;
+.card p{
+
+font-size:15px;
+margin-bottom:25px;
+
 }
 
-.service-card a{
-    display:inline-block;
-    background:#b47cff;
-    color:#fff;
-    padding:16px 24px;
-    border-radius:14px;
-    text-decoration:none;
-    font-weight:bold;
+.card a{
+
+display:inline-block;
+padding:12px 25px;
+background:#0078d4;
+color:#fff;
+border-radius:30px;
+text-decoration:none;
+
 }
 
-/* CTA FINAL */
+.benefits{
 
-.final-cta{
-    padding:140px 20px 90px;
-    text-align:center;
-    background:#f9fafb;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+
 }
 
-.final-cta h2{
-    font-size:64px;
-    color:#020617;
-    margin-bottom:25px;
+.benefit{
+
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
 }
 
-.final-cta p{
-    font-size:24px;
-    color:#6b7280;
-    margin-bottom:50px;
+.benefit h3{
+
+margin-bottom:15px;
+color:#0078d4;
+
 }
 
-.cta-btn{
-    display:inline-block;
-    background:#b47cff;
-    color:#fff;
-    text-decoration:none;
-    padding:22px 42px;
-    border-radius:18px;
-    font-size:22px;
-    font-weight:bold;
+.cta{
+
+background:linear-gradient(120deg,#0078d4,#00b4d8);
+padding:80px 8%;
+text-align:center;
+color:white;
+
 }
 
-/* FOOTER */
+.cta h2{
 
-.footer{
-    background:#f9fafb;
-    text-align:center;
-    padding:40px 20px 70px;
+font-size:40px;
+margin-bottom:20px;
+
 }
 
-.footer-line{
-    max-width:1150px;
-    margin:auto;
-    height:1px;
-    background:#d1d5db;
-    margin-bottom:40px;
+.cta p{
+
+margin-bottom:30px;
+font-size:18px;
+
 }
 
-.footer p{
-    color:#6b7280;
-    font-size:18px;
+footer{
+
+background:#003049;
+padding:50px 8%;
+color:white;
+
 }
 
-/* FLOAT BUTTON */
+.footer-grid{
 
-.float-whats{
-    position:fixed;
-    bottom:30px;
-    right:30px;
-    width:70px;
-    height:70px;
-    background:#22c55e;
-    color:#fff;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-decoration:none;
-    font-size:30px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+
 }
 
-/* RESPONSIVO */
+footer h3{
+
+margin-bottom:20px;
+
+}
+
+footer a{
+
+display:block;
+color:#ddd;
+text-decoration:none;
+margin-bottom:10px;
+
+}
+
+.copy{
+
+margin-top:40px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.2);
+padding-top:20px;
+font-size:14px;
+
+}
+
+.whatsapp{
+
+position:fixed;
+right:25px;
+bottom:25px;
+background:#25D366;
+width:65px;
+height:65px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+font-size:32px;
+color:white;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
 
 @media(max-width:900px){
 
-    .navbar{
-        flex-direction:column;
-        gap:20px;
-    }
+.hero{
+text-align:center;
+justify-content:center;
+}
 
-    .menu{
-        flex-wrap:wrap;
-        justify-content:center;
-    }
+.hero h1{
+font-size:38px;
+}
 
-    .hero{
-        padding:70px 20px;
-    }
-
-    .hero h1{
-        font-size:42px;
-    }
-
-    .hero p{
-        font-size:20px;
-    }
-
-    .services{
-        padding:70px 20px;
-    }
-
-    .services h2{
-        font-size:42px;
-    }
-
-    .subtitle{
-        font-size:18px;
-    }
-
-    .service-card{
-        width:100%;
-    }
-
-    .final-cta h2{
-        font-size:42px;
-    }
-
-    .final-cta p{
-        font-size:18px;
-    }
-
-    .cta-btn{
-        width:100%;
-        max-width:350px;
-    }
+.hero img{
+margin-top:40px;
+}
 
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+<header>
 
-<header class="navbar">
+<div class="logo">🏥 Saúde+</div>
 
-    <div class="logo">
+<nav>
 
-        <div class="logo-icon">
-            A
-        </div>
+<a href="#">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#beneficios">Benefícios</a>
+<a href="#contato">Contato</a>
 
-        <div class="logo-text">
-            <h2>Alares</h2>
-            <p>Internet de alta performance</p>
-        </div>
-
-    </div>
-
-    <nav class="menu">
-        <a href="#">Serviços</a>
-        <a href="#">Sobre</a>
-        <a href="#">Contato</a>
-    </nav>
-
-    <a href="https://wa.me/5547976018060" class="top-btn">
-        Fale conosco
-    </a>
+</nav>
 
 </header>
 
-<!-- HERO -->
-
 <section class="hero">
 
-    <div class="tag">
-        INTERNET ALARES
-    </div>
+<div class="hero-text">
 
-    <h1>
-        Conexão <span class="highlight">rápida, estável</span> e sem complicação
-    </h1>
+<h1>Central de Atendimento ao Beneficiário</h1>
 
-    <p>
-        Tudo o que você precisa em um só lugar — atendimento, faturas e suporte direto pelo WhatsApp.
-    </p>
+<p>
 
-    <a href="https://wa.me/5547976018060" class="hero-btn">
-        Falar no WhatsApp
-    </a>
+Resolva suas solicitações de forma rápida e segura.
+Nossa equipe está pronta para auxiliar você.
 
-</section>
+</p>
 
-<!-- SERVIÇOS -->
+<a href="https://wa.me/5500000000000" class="btn">
+Falar pelo WhatsApp
+</a>
 
-<section class="services">
+</div>
 
-    <h2>Nossos serviços</h2>
-
-    <p class="subtitle">
-        Resolva tudo de forma simples, com poucos cliques.
-    </p>
-
-    <div class="service-grid">
-
-        <div class="service-card">
-
-            <div class="icon">📄</div>
-
-            <h3>2ª via do boleto</h3>
-
-            <p>
-                Solicite a segunda via do seu boleto de forma rápida e prática pelo WhatsApp.
-            </p>
-
-            <a href="https://wa.me/5547976018060">
-                Solicitar pelo WhatsApp
-            </a>
-
-        </div>
-
-        <div class="service-card">
-
-            <div class="icon">💵</div>
-
-            <h3>Emissão de fatura</h3>
-
-            <p>
-                Receba sua fatura atualizada em poucos minutos, direto no seu WhatsApp.
-            </p>
-
-            <a href="https://wa.me/5547976018060">
-                Solicitar pelo WhatsApp
-            </a>
-
-        </div>
-
-        <div class="service-card">
-
-            <div class="icon">🎧</div>
-
-            <h3>Atendimento ao cliente</h3>
-
-            <p>
-                Tire dúvidas, peça suporte técnico e fale com nossa equipe a qualquer momento.
-            </p>
-
-            <a href="https://wa.me/5547976018060">
-                Solicitar pelo WhatsApp
-            </a>
-
-        </div>
-
-        <div class="service-card">
-
-            <div class="icon">❌</div>
-
-            <h3>Cancelamento</h3>
-
-            <p>
-                Solicite o cancelamento do seu plano com atendimento humano e ágil.
-            </p>
-
-            <a href="https://wa.me/5547976018060">
-                Solicitar pelo WhatsApp
-            </a>
-
-        </div>
-
-    </div>
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=900" alt="Atendimento">
 
 </section>
 
-<!-- CTA FINAL -->
+<section class="section" id="servicos">
 
-<section class="final-cta">
+<h2 class="section-title">
+Serviços Online
+</h2>
 
-    <h2>
-        Pronto para falar com a Alares?
-    </h2>
+<div class="cards">
 
-    <p>
-        Nossa equipe está esperando você no WhatsApp para resolver tudo agora.
-    </p>
+<div class="card">
 
-    <a href="https://wa.me/5547976018060" class="cta-btn">
-        Iniciar conversa no WhatsApp
-    </a>
+<div class="icon">📄</div>
+
+<h3>2ª Via de Boleto</h3>
+
+<p>
+Solicite rapidamente sua segunda via e mantenha seus pagamentos em dia.
+</p>
+
+<a href="https://wa.me/5500000000000">
+Solicitar
+</a>
+
+</div>
+
+<div class="card">
+
+<div class="icon">💳</div>
+
+<h3>Boleto em Atraso</h3>
+
+<p>
+
+Regularize sua situação com auxílio de um atendente.
+
+</p>
+
+<a href="https://wa.me/5500000000000">
+Regularizar
+</a>
+
+</div>
+
+<div class="card">
+
+<div class="icon">🩺</div>
+
+<h3>Consultas e Exames</h3>
+
+<p>
+
+Receba orientações para consultas, exames e demais serviços.
+
+</p>
+
+<a href="https://wa.me/5500000000000">
+Atendimento
+</a>
+
+</div>
+
+</div>
 
 </section>
 
-<!-- FOOTER -->
+<section class="section" id="beneficios">
 
-<footer class="footer">
+<h2 class="section-title">
 
-    <div class="footer-line"></div>
+Por que utilizar nossa Central?
 
-    <p>
-        © 2026 Alares. Todos os direitos reservados.
-    </p>
+</h2>
+
+<div class="benefits">
+
+<div class="benefit">
+
+<h3>Atendimento Humanizado</h3>
+
+<p>
+
+Equipe preparada para esclarecer dúvidas e oferecer suporte durante todo o atendimento.
+
+</p>
+
+</div>
+
+<div class="benefit">
+
+<h3>Resposta Rápida</h3>
+
+<p>
+
+Atendimento via WhatsApp para agilizar suas solicitações.
+
+</p>
+
+</div>
+
+<div class="benefit">
+
+<h3>Segurança</h3>
+
+<p>
+
+Suas informações são tratadas com confidencialidade e proteção.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="cta" id="contato">
+
+<h2>
+
+Precisa de ajuda?
+
+</h2>
+
+<p>
+
+Clique abaixo e fale agora com um de nossos atendentes.
+
+</p>
+
+<a href="https://wa.me/5500000000000" class="btn">
+
+Iniciar Atendimento
+
+</a>
+
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3>Central de Atendimento</h3>
+
+<p>
+
+Atendimento de segunda a sexta-feira.<br>
+Horário comercial.
+
+</p>
+
+</div>
+
+<div>
+
+<h3>Links</h3>
+
+<a href="#">Política de Privacidade</a>
+<a href="#">Termos de Uso</a>
+<a href="#">Política de Cookies</a>
+
+</div>
+
+<div>
+
+<h3>Contato</h3>
+
+<p>
+
+WhatsApp:<br>
+(00) 00000-0000
+
+</p>
+
+</div>
+
+</div>
+
+<div class="copy">
+
+© 2026 Central de Atendimento. Todos os direitos reservados.
+
+</div>
 
 </footer>
 
-<!-- BOTÃO FLUTUANTE -->
-
-<a href="https://wa.me/5547976018060" class="float-whats">
-    💬
+<a class="whatsapp" href="https://wa.me/5500000000000">
+💬
 </a>
 
 </body>
 </html>
-
-
-  
